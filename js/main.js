@@ -6,18 +6,9 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- Background ---------- */
-  if (window.AsciiBackground && $('#bg')) {
+  if (window.PixelStars && $('#bg')) {
     const bg = cfg.background || {};
-    AsciiBackground($('#bg'), {
-      colors: bg.colors || ['#3a3a40', '#6e6d74', '#9b9a9f', '#ffcc33'],
-      glyphs: ' .:;+*x%#@',
-      size: 14,
-      variant: 'waves',
-      opacity: 0.55,
-      intensity: 0.85,
-      clearing: 0.6,
-      speed: 0.6,
-    });
+    PixelStars($('#bg'), bg.colors ? { colors: bg.colors } : {});
   }
 
   /* ---------- Views + nav ----------

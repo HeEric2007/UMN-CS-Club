@@ -40,8 +40,8 @@ window.SITE_CONFIG = {
   },
   email: "",  // optional, e.g. "umncsclub@umn.edu"
 
-  // Background: character colors, from the faintest to the heaviest.
+  // Background: the colors the pixel stars are picked from.
   background: {
-    colors: ["#3a3a40", "#6e6d74", "#9b9a9f", "#ffcc33"],
+    colors: ["#FFFFFF", "#FFFFAA", "#AAAAFF", "#FFAAAA", "#AAFFAA", "#FFAAFF", "#AAFFFF"],
   },
 };
