@@ -1,0 +1,217 @@
+(function () {
+  'use strict';
+  const cfg = window.SITE_CONFIG || {};
+  const ICONS = window.ICONS || {};
+  const $ = sel => document.querySelector(sel);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- Background ---------- */
+  if (window.AsciiBackground && $('#bg')) {
+    const bg = cfg.background || {};
+    AsciiBackground($('#bg'), {
+      colors: bg.colors || ['#3a3a40', '#6e6d74', '#9b9a9f', '#ffcc33'],
+      glyphs: ' .:;+*x%#@',
+      size: 14,
+      variant: 'waves',
+      opacity: 0.55,
+      intensity: 0.85,
+      clearing: 0.6,
+      speed: 0.6,
+    });
+  }
+
+  /* ---------- Views + nav ----------
+   All four "pages" live in index.html as views. Clicking the nav swaps views
+   in place (no reload), so the goo pill animates while the content fades over. */
+  const NAV = [
+    { label: 'Home', href: '#home' },
+    { label: 'Check in', href: '#checkin' },
+    { label: 'About', href: '#about' },
+  ];
+  const VIEWS = NAV.map(item => item.href.slice(1));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const viewFromHash = () => {
+    const name = location.hash.slice(1);
+    return VIEWS.includes(name) ? name : null;
+  };
+  let currentView = viewFromHash() || 'home';
+  let swapTimer = 0;
+
+  const showView = (name, animate) => {
+    const next = document.querySelector(`.view[data-view="${name}"]`);
+    if (!next) return;
+    const prev = document.querySelector('.view:not([hidden])');
+    currentView = name;
+    document.title = name === 'home' ? 'UMN CS Club' : `${NAV[VIEWS.indexOf(name)].label} · UMN CS Club`;
+    clearTimeout(swapTimer);
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('view-leave', 'view-enter'));
+    if (!animate || reduceMotion || !prev || prev === next) {
+      document.querySelectorAll('.view').forEach(v => { v.hidden = v !== next; });
+      window.scrollTo(0, 0);
+      document.dispatchEvent(new CustomEvent('viewshow', { detail: name }));
+      return;
+    }
+    prev.classList.add('view-leave');
+    swapTimer = setTimeout(() => {
+      prev.hidden = true;
+      prev.classList.remove('view-leave');
+      window.scrollTo(0, 0);
+      next.hidden = false;
+      next.classList.add('view-enter');
+      document.dispatchEvent(new CustomEvent('viewshow', { detail: name }));
+    }, 180);
+  };
+
+  let nav = null;
+  if (window.GooeyNav && $('#gooey-nav')) {
+    nav = GooeyNav($('#gooey-nav'), {
+      items: NAV,
+      initialActiveIndex: VIEWS.indexOf(currentView),
+      theme: 'dark',
+      color: '#ffcc33',
+      size: window.innerWidth < 520 ? 'sm' : 'md',
+      particleCount: 15,
+      spread: 56,
+      animationTime: 600,
+      timeVariance: 300,
+      gooeyness: 0.5,
+      wobble: 0.5,
+    });
+  }
+
+  const go = (name, push) => {
+    if (name === currentView) return;
+    nav?.setActive(VIEWS.indexOf(name));
+    showView(name, true);
+    if (push) history.pushState(null, '', `#${name}`);
+  };
+
+  // Any link to #home / #courses / #checkin / #about (nav, logo, buttons) switches views.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const name = link.getAttribute('href').slice(1);
+    if (!VIEWS.includes(name)) return;
+    event.preventDefault();
+    go(name, true);
+  });
+  // Browser back/forward
+  window.addEventListener('popstate', () => go(viewFromHash() || 'home', false));
+  showView(currentView, false);
+
+  /* ---------- Socials ---------- */
+  const socials = cfg.socials || {};
+  const SOCIAL_NAMES = { instagram: 'Instagram' };
+
+  // Home: Discord + Instagram cards
+  const setupLinkCard = (card, url) => {
+    if (!card) return;
+    card.querySelector('[data-icon]').innerHTML = ICONS[card.querySelector('[data-icon]').dataset.icon] || '';
+    if (url) {
+      card.href = url;
+    } else {
+      card.removeAttribute('href');
+      card.classList.add('soon');
+      card.querySelector('.link-cta').textContent = 'Soon';
+    }
+  };
+  setupLinkCard($('#discord-card'), cfg.discord);
+  setupLinkCard($('#instagram-card'), socials.instagram?.url);
+
+  // Footer icons (every page)
+  const footerSocial = $('#footer-social');
+  if (footerSocial) {
+    const links = [];
+    if (cfg.discord) links.push(['Discord', cfg.discord, 'discord']);
+    Object.keys(SOCIAL_NAMES).forEach(key => { if (socials[key]?.url) links.push([SOCIAL_NAMES[key], socials[key].url, key]); });
+    if (cfg.email) links.push(['Email', `mailto:${cfg.email}`, 'email']);
+    footerSocial.innerHTML = links.map(([label, url, icon]) =>
+      `<a href="${esc(url)}" aria-label="${label}" title="${label}"${icon === 'email' ? '' : ' target="_blank" rel="noopener"'}>${ICONS[icon] || label}</a>`
+    ).join('');
+  }
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Courses ---------- */
+  const access = cfg.courseAccess || {};
+  document.querySelectorAll('[data-meetings]').forEach(el => { el.textContent = access.meetingsRequired ?? 3; });
+  document.querySelectorAll('[data-course]').forEach(card => {
+    const url = (cfg.courses || {})[card.dataset.course];
+    const link = card.querySelector('[data-link]');
+    const status = card.querySelector('[data-status]');
+    if (url) {
+      link.href = url;
+      link.innerHTML = 'Member sign-in <span aria-hidden="true">↗</span>';
+      status.textContent = '● open';
+      status.classList.add('live');
+    } else {
+      link.removeAttribute('href');
+      link.classList.add('disabled');
+      link.setAttribute('aria-disabled', 'true');
+      link.textContent = 'Coming soon';
+      status.textContent = '';
+    }
+  });
+
+  /* ---------- Check in ---------- */
+  if ($('#qr')) {
+    const formUrl = cfg.attendanceFormUrl;
+    const makeQR = (el, text) => {
+      if (!window.qrcode) return;
+      const qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      el.innerHTML = qr.createSvgTag(4, 0);
+    };
+    const formLink = $('#form-link');
+    const presentBtn = $('#present-btn');
+    if (formUrl) {
+      makeQR($('#qr'), formUrl);
+      makeQR($('#qr-big'), formUrl);
+      formLink.href = formUrl;
+      $('#present-url').textContent = formUrl.replace(/^https?:\/\//, '');
+    } else {
+      $('#qr').classList.add('qr-empty');
+      $('#qr').innerHTML = '<span>QR code<br/>coming soon</span>';
+      formLink.removeAttribute('href');
+      formLink.classList.add('disabled');
+      presentBtn.disabled = true;
+      $('#form-note').textContent = 'The attendance form isn’t live yet. Check back at the next meeting.';
+    }
+
+    const present = $('#present');
+    const openPresent = () => {
+      present.hidden = false;
+      document.body.style.overflow = 'hidden';
+      present.requestFullscreen?.().catch(() => {});
+    };
+    const closePresent = () => {
+      present.hidden = true;
+      document.body.style.overflow = '';
+      if (document.fullscreenElement) document.exitFullscreen?.();
+    };
+    presentBtn.addEventListener('click', openPresent);
+    $('#present-close').addEventListener('click', closePresent);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !present.hidden) closePresent(); });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !present.hidden) closePresent(); });
+  }
+
+  /* ---------- Board ---------- */
+  const board = $('#board');
+  if (board) {
+    const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+    const LI = ICONS.linkedin ? ICONS.linkedin.replace('<svg ', '<svg width="14" height="14" ') : '';
+    board.innerHTML = (cfg.board || []).map(m => {
+      const avatar = m.photo
+        ? `<img class="avatar" src="${esc(m.photo)}" alt="" loading="lazy" />`
+        : `<div class="avatar">${esc(initials(m.name))}</div>`;
+      const tag = m.linkedin ? 'a' : 'div';
+      const attrs = m.linkedin ? ` href="${esc(m.linkedin)}" target="_blank" rel="noopener"` : '';
+      return `<${tag} class="card member"${attrs}>
+        ${avatar}
+        <div class="member-name">${esc(m.name)}</div>
+        <div class="member-link">${LI} LinkedIn ↗</div>
+      </${tag}>`;
+    }).join('');
+  }
+})();

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UMN CS Club</title>
+  <meta name="description" content="UMN CS Club: weekly meetings, a DSA / LeetCode course, and a system design course." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a0019'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffcc33' text-anchor='middle'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div id="bg"></div></div>
+
+  <header class="nav">
+    <a href="#home" class="brand"><span class="brand-mark">&gt;_</span> umn<span class="dim">/</span>cs</a>
+    <div id="gooey-nav"></div>
+  </header>
+
+  <main>
+    <div class="view" data-view="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">// university of minnesota</p>
+        <h1>Computer<br />Science Club</h1>
+        <div class="community">
+          <a class="card link-card" id="discord-card" target="_blank" rel="noopener">
+            <span class="icon-tile discord" data-icon="discord"></span>
+            <span class="link-text"><strong>Discord</strong><span>Announcements and help</span></span>
+            <span class="link-cta">Join ↗</span>
+          </a>
+          <a class="card link-card" id="instagram-card" target="_blank" rel="noopener">
+            <span class="icon-tile instagram" data-icon="instagram"></span>
+            <span class="link-text"><strong>Instagram</strong><span>Photos and updates from events</span></span>
+            <span class="link-cta">Follow ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    </div>
+    <div class="view" data-view="checkin" hidden>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="eyebrow">check in</p>
+        <h2>At a meeting? Sign in.</h2>
+        <p class="section-sub">Scan the code with your phone camera.</p>
+      </div>
+      <div class="card attend">
+        <div class="qr-wrap">
+          <div id="qr" class="qr" role="img" aria-label="QR code for the attendance form"></div>
+        </div>
+        <div class="attend-info">
+          <ol class="steps">
+            <li><span>01</span> Open your phone camera</li>
+            <li><span>02</span> Point it at the code</li>
+            <li><span>03</span> Fill out the quick form</li>
+          </ol>
+          <div class="attend-actions">
+            <a id="form-link" class="btn btn-primary" target="_blank" rel="noopener">Open the form <span aria-hidden="true">↗</span></a>
+            <button id="present-btn" class="btn btn-ghost" type="button">Present on screen</button>
+          </div>
+          <p id="form-note" class="note"></p>
+        </div>
+      </div>
+    </section>
+
+    <div id="present" class="present" hidden>
+      <button id="present-close" class="present-close" type="button" aria-label="Close">esc ✕</button>
+      <div class="present-inner">
+        <p class="eyebrow">umn/cs · attendance</p>
+        <h2>Scan to check in</h2>
+        <div id="qr-big" class="qr qr-big"></div>
+        <p id="present-url" class="present-url"></p>
+      </div>
+    </div>
+    </div>
+    <div class="view" data-view="about" hidden>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="eyebrow">about us</p>
+        <h2>Meet the Officers</h2>
+        <p class="section-sub">The students who run the club.</p>
+      </div>
+      <div id="board" class="board-grid"></div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&gt;_ umn/cs · <span id="year"></span></span>
+      <div id="footer-social" class="footer-social"></div>
+    </div>
+  </footer>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ascii-bg.js"></script>
+  <script src="js/gooey-nav.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
