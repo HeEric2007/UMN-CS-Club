@@ -141,6 +141,17 @@
     }
   });
 
+  // Course links fade the page out before leaving, so the jump feels smooth.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-course] a[href]');
+    if (!link || reduceMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    document.body.classList.add('page-leave');
+    setTimeout(() => { location.href = link.href; }, 180);
+  });
+  // Coming back with the Back button can restore the faded page from cache.
+  window.addEventListener('pageshow', () => document.body.classList.remove('page-leave'));
+
   /* ---------- Check in ---------- */
   if ($('#qr')) {
     const formUrl = cfg.attendanceFormUrl;
