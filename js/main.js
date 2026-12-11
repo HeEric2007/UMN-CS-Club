@@ -16,6 +16,7 @@
    in place (no reload), so the goo pill animates while the content fades over. */
   const NAV = [
     { label: 'Home', href: '#home' },
+    { label: 'Courses', href: '#courses' },
     { label: 'Check in', href: '#checkin' },
     { label: 'About', href: '#about' },
   ];
@@ -129,18 +130,14 @@
   document.querySelectorAll('[data-course]').forEach(card => {
     const url = (cfg.courses || {})[card.dataset.course];
     const link = card.querySelector('[data-link]');
-    const status = card.querySelector('[data-status]');
     if (url) {
       link.href = url;
-      link.innerHTML = 'Member sign-in <span aria-hidden="true">↗</span>';
-      status.textContent = '● open';
-      status.classList.add('live');
+      link.innerHTML = 'Open <span aria-hidden="true">→</span>';
     } else {
       link.removeAttribute('href');
       link.classList.add('disabled');
       link.setAttribute('aria-disabled', 'true');
       link.textContent = 'Coming soon';
-      status.textContent = '';
     }
   });
 

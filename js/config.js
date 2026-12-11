@@ -9,10 +9,10 @@ window.SITE_CONFIG = {
   // → "Shorten URL" → Copy. Paste it here; the QR code updates automatically.
   attendanceFormUrl: "https://forms.gle/zMo6cYztuTAKCfD87",
 
-  // The two course sites.
+  // The two course sites. Both point at the sign-in test page for now.
   courses: {
-    dsa: "",           // LeetCode / DSA course site
-    systemDesign: "",  // System Design course site
+    dsa: "courses/test/",           // LeetCode / DSA course site
+    systemDesign: "courses/test/",  // System Design course site
   },
 
   // Courses are members-only. This number is shown on the site as the
