@@ -1,0 +1,30 @@
+/* Lock screen and status bar for course pages (uses the main site's variables). */
+#gate { position: relative; z-index: 2; }
+.gate-card {
+  width: min(440px, 92vw); margin: 18vh auto 0; padding: 32px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+}
+.gate-card h2 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.02em; }
+.gate-card p { margin: 0 0 12px; color: var(--muted); }
+.gate-eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--gold) !important; margin-bottom: 8px !important; }
+.gate-btn {
+  display: inline-block; margin-top: 8px; padding: 11px 20px; border-radius: 999px;
+  background: var(--gold); color: #1a1200; font-weight: 600; text-decoration: none;
+}
+.gate-btn:hover { background: #ffd65c; }
+.gate-who { margin-top: 18px !important; font-size: 13px; }
+.gate-note { font-size: 14px; }
+.gate-link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
+.gate-link:hover { color: var(--text); }
+.gate-dots { display: flex; gap: 8px; margin: 4px 0 16px; }
+.gate-dot { width: 28px; height: 6px; border-radius: 3px; background: var(--border); }
+.gate-dot.on { background: var(--gold); }
+.gate-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  max-width: 880px; margin: 0 auto; padding: 14px 24px; font-size: 14px; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.gate-bar b { color: var(--text); font-weight: 500; }
+
+/* Gated content stays hidden until unlocked, whatever else styles it. */
+[data-gated][hidden] { display: none !important; }

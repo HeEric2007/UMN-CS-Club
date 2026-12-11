@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course test · UMN CS Club</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a0019'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffcc33' text-anchor='middle'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../access-gate.css" />
+  <style>
+    .course-page { position: relative; z-index: 2; max-width: 880px; margin: 0 auto; padding: 72px 24px; }
+    .course-page h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; }
+    .course-page p:not(.eyebrow) { color: var(--muted); max-width: 560px; }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div id="bg"></div></div>
+
+  <div id="gate"></div>
+
+  <main class="course-page" data-gated hidden>
+    <p class="eyebrow">// course test</p>
+    <h1>You’re in.</h1>
+    <p>Sign-in works. Course materials will go here.</p>
+  </main>
+
+  <script src="../../js/pixel-stars.js"></script>
+  <script>PixelStars(document.getElementById('bg'));</script>
+  <script src="../access-config.js"></script>
+  <script src="../access-gate.js"></script>
+</body>
+</html>
