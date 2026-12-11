@@ -30,6 +30,9 @@
 [data-gated][hidden] { display: none !important; }
 
 /* ---------- Motion ---------- */
+@keyframes gate-page-in { from { opacity: 0; } to { opacity: 1; } }
+html { background: #0a0a0b; }
+body { animation: gate-page-in 0.4s ease both; }
 @keyframes gate-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes gate-fade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes gate-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -50,5 +53,5 @@
 [data-gated]:not([hidden]) { animation: gate-reveal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gate-card, .gate-bar, .gate-dot.on::after, [data-gated]:not([hidden]) { animation: none; }
+  body, .gate-card, .gate-bar, .gate-dot.on::after, [data-gated]:not([hidden]) { animation: none; }
 }

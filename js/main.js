@@ -147,10 +147,28 @@
     if (!link || reduceMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
     event.preventDefault();
     document.body.classList.add('page-leave');
-    setTimeout(() => { location.href = link.href; }, 180);
+    // Start loading partway through the fade: the old page keeps fading until
+    // the new one is ready, so there's no blank gap in between.
+    setTimeout(() => { location.href = link.href; }, 160);
   });
   // Coming back with the Back button can restore the faded page from cache.
   window.addEventListener('pageshow', () => document.body.classList.remove('page-leave'));
+
+  // Fetch the course pages in the background once this page is idle, so
+  // opening one is near-instant instead of loading after the click.
+  const prefetch = () => {
+    const urls = new Set(Object.values(cfg.courses || {}).filter(Boolean));
+    ['courses/access-gate.css', 'courses/access-gate.js', 'courses/access-config.js'].forEach(u => urls.add(u));
+    urls.forEach(href => {
+      const l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = href;
+      document.head.appendChild(l);
+    });
+  };
+  window.addEventListener('load', () => {
+    if (window.requestIdleCallback) requestIdleCallback(prefetch, { timeout: 2000 });
+    else setTimeout(prefetch, 600);
+  });
 
   /* ---------- Check in ---------- */
   if ($('#qr')) {
