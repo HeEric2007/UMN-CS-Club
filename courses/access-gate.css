@@ -29,29 +29,36 @@
 /* Gated content stays hidden until unlocked, whatever else styles it. */
 [data-gated][hidden] { display: none !important; }
 
-/* ---------- Motion ---------- */
-@keyframes gate-page-in { from { opacity: 0; } to { opacity: 1; } }
+/* ---------- Motion ----------
+   The page stays hidden (html.preload) until the lock screen, fonts and
+   background are ready, then everything fades in together. The card's own
+   animations only start once preload is gone, so they play in sync. */
 html { background: #0a0a0b; }
-body { animation: gate-page-in 0.4s ease both; }
-@keyframes gate-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+body { transition: opacity 0.4s ease; }
+html.preload body { opacity: 0; }
+
+@keyframes gate-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes gate-fade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes gate-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes gate-reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-.gate-card { animation: gate-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.gate-bar { animation: gate-fade 0.4s ease both; }
 .gate-dot { position: relative; overflow: hidden; }
 .gate-dot.on { background: var(--border); }
-.gate-dot.on::after {
-  content: ""; position: absolute; inset: 0; background: var(--gold); transform-origin: left;
-  animation: gate-fill 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.gate-dot:nth-child(1)::after { animation-delay: 0.3s; }
-.gate-dot:nth-child(2)::after { animation-delay: 0.42s; }
-.gate-dot:nth-child(3)::after { animation-delay: 0.54s; }
-.gate-dot:nth-child(n+4)::after { animation-delay: 0.66s; }
-[data-gated]:not([hidden]) { animation: gate-reveal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
+.gate-dot.on::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform-origin: left; }
+html.preload .gate-dot.on::after { transform: scaleX(0); }
+
+html:not(.preload) .gate-card { animation: gate-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html:not(.preload) .gate-bar { animation: gate-fade 0.4s ease both; }
+html:not(.preload) .gate-dot.on::after { animation: gate-fill 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html:not(.preload) .gate-dot:nth-child(1)::after { animation-delay: 0.3s; }
+html:not(.preload) .gate-dot:nth-child(2)::after { animation-delay: 0.42s; }
+html:not(.preload) .gate-dot:nth-child(3)::after { animation-delay: 0.54s; }
+html:not(.preload) .gate-dot:nth-child(n+4)::after { animation-delay: 0.66s; }
+html:not(.preload) [data-gated]:not([hidden]) { animation: gate-reveal 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both; }
 
 @media (prefers-reduced-motion: reduce) {
-  body, .gate-card, .gate-bar, .gate-dot.on::after, [data-gated]:not([hidden]) { animation: none; }
+  body { transition: none; }
+  html:not(.preload) .gate-card, html:not(.preload) .gate-bar, html:not(.preload) .gate-dot.on::after,
+  html:not(.preload) [data-gated]:not([hidden]) { animation: none; }
+  html.preload .gate-dot.on::after { transform: none; }
 }

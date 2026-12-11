@@ -36,6 +36,10 @@ Include these on any page you want locked, mark the course content with
 `data-gated hidden`, and add `<div id="gate"></div>` where the lock screen goes:
 
 ```html
+<!-- in <head>, before the stylesheets: hides the page until the lock screen is ready -->
+<style>html { background: #0a0a0b; } html.preload body { opacity: 0; }</style>
+<script>document.documentElement.classList.add('preload'); setTimeout(function () { document.documentElement.classList.remove('preload'); }, 1500);</script>
+
 <link rel="stylesheet" href="/UMN-CS-Club/courses/access-gate.css" />
 <script src="/UMN-CS-Club/courses/access-config.js"></script>
 <script src="/UMN-CS-Club/courses/access-gate.js"></script>

@@ -93,7 +93,17 @@
     }));
   }
 
-  const ready = readStatus().then(st => { render(st); return st; });
+  // Show the page once the lock screen is built and fonts are in (or after
+  // 400ms at most), two frames later so the background has painted too.
+  function reveal() {
+    const root = document.documentElement;
+    if (!root.classList.contains('preload')) return;
+    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+    Promise.race([fonts, new Promise(r => setTimeout(r, 400))]).then(() =>
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('preload'))));
+  }
+
+  const ready = readStatus().then(st => { render(st); reveal(); return st; });
   // A pass can also arrive without a reload (only the #hash changes).
   window.addEventListener('hashchange', () => {
     if (/access=/.test(location.hash)) readStatus().then(render);

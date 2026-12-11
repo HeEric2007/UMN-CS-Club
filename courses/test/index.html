@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <style>html { background: #0a0a0b; }</style>
+  <style>html { background: #0a0a0b; } html.preload body { opacity: 0; }</style>
+  <!-- Hide the page until the lock screen is ready (access-gate.js fades it in). -->
+  <script>document.documentElement.classList.add('preload'); setTimeout(function () { document.documentElement.classList.remove('preload'); }, 1500);</script>
   <title>Course test · UMN CS Club</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a0019'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffcc33' text-anchor='middle'>&gt;_</text></svg>" />
