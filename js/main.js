@@ -34,7 +34,7 @@
     if (!next) return;
     const prev = document.querySelector('.view:not([hidden])');
     currentView = name;
-    document.title = name === 'home' ? 'UMN CS Club' : `${NAV[VIEWS.indexOf(name)].label} · UMN CS Club`;
+    document.title = name === 'home' ? 'CS Club at the University of Minnesota' : `${NAV[VIEWS.indexOf(name)].label} · CS Club at the University of Minnesota`;
     clearTimeout(swapTimer);
     document.querySelectorAll('.view').forEach(v => v.classList.remove('view-leave', 'view-enter'));
     if (!animate || reduceMotion || !prev || prev === next) {

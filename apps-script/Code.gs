@@ -1,5 +1,5 @@
 /**
- * UMN CS Club: course access by attendance.
+ * CS Club at the University of Minnesota: course access by attendance.
  *
  * Rule: once someone has been to MEETINGS_REQUIRED meetings, they get access
  * for ACCESS_DAYS days after their latest check-in. Every check-in after that
@@ -210,9 +210,9 @@ function page_(title, body) {
     + '.big{font-size:20px;font-weight:600}.ok{color:#ffcc33}'
     + '.btn{display:inline-block;margin-top:14px;background:#ffcc33;color:#0a0a0b;font-weight:600;'
     + 'padding:11px 18px;border-radius:999px;text-decoration:none}'
-    + '</style></head><body><div class="card"><p class="eyebrow">&gt;_ umn/cs</p><h1>' + esc_(title) + '</h1>'
+    + '</style></head><body><div class="card"><p class="eyebrow">&gt;_ cs club at the university of minnesota</p><h1>' + esc_(title) + '</h1>'
     + body + '</div></body></html>';
-  return HtmlService.createHtmlOutput(html).setTitle('UMN CS Club · ' + title)
+  return HtmlService.createHtmlOutput(html).setTitle('CS Club at the University of Minnesota · ' + title)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 

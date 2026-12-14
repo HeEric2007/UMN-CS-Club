@@ -36,9 +36,9 @@ window.SITE_CONFIG = {
   // An empty link shows as "Soon" on Home and is hidden in the footer.
   discord: "https://discord.gg/uWrYd3KcZq",
   socials: {
-    instagram: { url: "" },  // e.g. "https://instagram.com/umncsclub"
+    instagram: { url: "" },  // e.g. "https://instagram.com/yourclubhandle"
   },
-  email: "",  // optional, e.g. "umncsclub@umn.edu"
+  email: "",  // optional, e.g. "yourclub@umn.edu"
 
   // Background: the colors the pixel stars are picked from.
   background: {
