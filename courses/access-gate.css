@@ -33,7 +33,7 @@
    The page stays hidden (html.preload) until the lock screen, fonts and
    background are ready, then everything fades in together. The card's own
    animations only start once preload is gone, so they play in sync. */
-html { background: #0a0a0b; }
+html { background: #000; }
 body { transition: opacity 0.4s ease; }
 html.preload body { opacity: 0; }
 

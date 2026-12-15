@@ -147,9 +147,13 @@
     if (!link || reduceMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
     event.preventDefault();
     document.body.classList.add('page-leave');
-    // Start loading partway through the fade: the old page keeps fading until
-    // the new one is ready, so there's no blank gap in between.
-    setTimeout(() => { location.href = link.href; }, 160);
+    // Leave only once the page has fully faded. The browser keeps showing the
+    // last frame while the course page loads, so that frame must already be
+    // the plain dark background, which is exactly how the course page starts.
+    let gone = false;
+    const leave = () => { if (!gone) { gone = true; location.href = link.href; } };
+    document.body.addEventListener('transitionend', e => { if (e.target === document.body && e.propertyName === 'opacity') leave(); });
+    setTimeout(leave, 320);
   });
   // Coming back with the Back button can restore the faded page from cache.
   window.addEventListener('pageshow', () => document.body.classList.remove('page-leave'));
