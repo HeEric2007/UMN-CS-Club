@@ -35,6 +35,7 @@
     if (!ctx) return { destroy() {} };
 
     const SHOOT_PX = 2;
+    const MAX_SHOOTING = 3;     // hard cap on stars in flight
     const frameInterval = 1000 / o.fps;
     let stars = [];
     let shooting = [];
@@ -67,17 +68,37 @@
       for (let i = 0; i < n; i++) stars[Math.floor(Math.random() * stars.length)] = makeStar();
     }
 
-    function spawnShootingStar() {
-      shooting.push({
-        x: Math.random() * canvas.width,
-        y: 0,
-        angle: 45 + Math.random() * 90,   // 45 down-right … 135 down-left
-        speed: Math.random() * 5 + 8,
-        distance: 0,
-        trail: [],
-      });
+    function scheduleShootingStar() {
+      clearTimeout(shootTimer);
       shootTimer = setTimeout(spawnShootingStar,
         o.shootingMinDelay + Math.random() * (o.shootingMaxDelay - o.shootingMinDelay));
+    }
+
+    function spawnShootingStar() {
+      shootTimer = 0;
+      if (document.hidden) return; // resumes on visibilitychange; never queue up while away
+      if (shooting.length < MAX_SHOOTING) {
+        shooting.push({
+          x: Math.random() * canvas.width,
+          y: 0,
+          angle: 45 + Math.random() * 90,   // 45 down-right … 135 down-left
+          speed: Math.random() * 5 + 8,
+          distance: 0,
+          trail: [],
+        });
+      }
+      scheduleShootingStar();
+    }
+
+    function onVisibility() {
+      if (document.hidden) {
+        clearTimeout(shootTimer); shootTimer = 0;
+        shooting = [];
+      } else if (o.shootingStars && !shootTimer) {
+        shooting = [];
+        last = 0;
+        scheduleShootingStar();
+      }
     }
 
     function drawRotated(x, y, rad, fn) {
@@ -163,8 +184,9 @@
 
     if (!reduce) {
       raf = requestAnimationFrame(loop);
-      if (o.shootingStars) spawnShootingStar();
+      if (o.shootingStars) scheduleShootingStar();
       regenTimer = setInterval(regenerate, o.regenerateEvery);
+      document.addEventListener('visibilitychange', onVisibility);
     }
 
     return {
@@ -172,6 +194,7 @@
         cancelAnimationFrame(raf);
         clearTimeout(shootTimer);
         clearInterval(regenTimer);
+        document.removeEventListener('visibilitychange', onVisibility);
         ro.disconnect();
         canvas.remove();
         container.classList.remove('pixel-stars');
