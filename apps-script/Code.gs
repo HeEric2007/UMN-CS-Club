@@ -18,10 +18,14 @@ const TIME_ZONE = 'America/Chicago';
 
 // Course sites allowed to receive an access pass. Anything else is refused,
 // so a pass can't be sent to some random site.
+// Each prefix ends in "/" or ":" so look-alikes such as http://localhost.evil.com
+// don't match.
 const ALLOWED_RETURN_PREFIXES = [
-  'https://heeric2007.github.io/',
-  'http://localhost',
-  'http://127.0.0.1',
+  'https://heeric2007.github.io/UMN-CS-Club/',
+  'http://localhost:',
+  'http://localhost/',
+  'http://127.0.0.1:',
+  'http://127.0.0.1/',
 ];
 
 // ---- Web app --------------------------------------------------------------

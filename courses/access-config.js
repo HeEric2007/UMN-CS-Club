@@ -1,5 +1,9 @@
 // Course access settings, shared by every course page.
 window.ACCESS_CONFIG = {
+  // Shown on the lock screen. Keep these matching MEETINGS_REQUIRED and ACCESS_DAYS in Code.gs.
+  meetingsRequired: 3,
+  accessDays: 30,
+
   // The Apps Script web app URL (ends in /exec). Paste it here after deploying.
   scriptUrl: "https://script.google.com/a/macros/umn.edu/s/AKfycbwL0bZK70ByHK3K4nPklTDyEXJ-yivR9C6YF7CUh421apFf1gElfc_YOD9d6Yoa1Ndc/exec",
 

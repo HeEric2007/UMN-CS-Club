@@ -75,16 +75,16 @@
         <button type="button" class="gate-link" data-signout>Sign out</button></div>`;
     } else if (st.state === 'expired') {
       html = `<div class="gate-card"><p class="gate-eyebrow">locked</p><h2>Your access ended ${fmt(p.until)}</h2>
-        <p>Check in at any meeting to get 30 more days, then check again.</p>${signIn}${who}</div>`;
+        <p>Check in at any meeting to get ${cfg.accessDays || 30} more days, then check again.</p>${signIn}${who}</div>`;
     } else if (st.state === 'locked') {
-      const need = p.need || 3;
+      const need = p.need || cfg.meetingsRequired || 3;
       const dots = Array.from({ length: need }, (_, i) => `<span class="gate-dot${i < p.n ? ' on' : ''}"></span>`).join('');
       html = `<div class="gate-card"><p class="gate-eyebrow">locked</p><h2>${p.n} of ${need} meetings</h2>
         <div class="gate-dots">${dots}</div>
         <p>Come to ${need - p.n} more meeting${need - p.n === 1 ? '' : 's'} to unlock the courses.</p>${signIn}${who}</div>`;
     } else {
       html = `<div class="gate-card"><p class="gate-eyebrow">members only</p><h2>Sign in to continue</h2>
-        <p>Courses unlock after 3 club meetings. Use your UMN Google account.</p>${signIn}</div>`;
+        <p>Courses unlock after ${cfg.meetingsRequired || 3} club meetings. Use your UMN Google account.</p>${signIn}</div>`;
     }
     gate.innerHTML = html;
     gate.querySelectorAll('[data-signout]').forEach(b => b.addEventListener('click', () => {

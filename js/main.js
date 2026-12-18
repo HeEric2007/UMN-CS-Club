@@ -102,13 +102,13 @@
     if (url) {
       card.href = url;
     } else {
-      card.removeAttribute('href');
-      card.classList.add('soon');
-      card.querySelector('.link-cta').textContent = 'Soon';
+      card.hidden = true;  // no link yet: leave the card out entirely
     }
   };
   setupLinkCard($('#discord-card'), cfg.discord);
   setupLinkCard($('#instagram-card'), socials.instagram?.url);
+  const community = $('.community');
+  if (community && community.querySelectorAll('.link-card:not([hidden])').length === 1) community.classList.add('single');
 
   // Footer icons (every page)
   const footerSocial = $('#footer-social');
@@ -230,8 +230,8 @@
       const attrs = m.linkedin ? ` href="${esc(m.linkedin)}" target="_blank" rel="noopener"` : '';
       return `<${tag} class="card member"${attrs}>
         ${avatar}
-        <div class="member-name">${esc(m.name)}</div>
-        <div class="member-link">${LI} LinkedIn ↗</div>
+        <div class="member-name">${m.name.split(/\s+/).map(w => `<span class="nowrap">${esc(w)}</span>`).join(' ')}</div>
+        ${m.linkedin ? `<div class="member-link">${LI} LinkedIn ↗</div>` : ''}
       </${tag}>`;
     }).join('');
   }
