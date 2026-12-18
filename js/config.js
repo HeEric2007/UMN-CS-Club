@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
   // An empty link shows as "Soon" on Home and is hidden in the footer.
   discord: "https://discord.gg/uWrYd3KcZq",
   socials: {
-    instagram: { url: "" },  // e.g. "https://instagram.com/yourclubhandle"
+    instagram: { url: "https://www.instagram.com/umn_leetcode/" },  // old handle; swap in the new one after the name change
   },
   email: "",  // optional, e.g. "yourclub@umn.edu"
 
