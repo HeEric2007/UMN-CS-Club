@@ -172,9 +172,21 @@
 
     function resize() {
       const r = container.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.round(r.width));
-      canvas.height = Math.max(1, Math.round(r.height));
-      initStars();
+      const w = Math.max(1, Math.round(r.width));
+      const h = Math.max(1, Math.round(r.height));
+      if (w === canvas.width && h === canvas.height) return;
+      const sameWidth = w === canvas.width && stars.length;
+      canvas.width = w;
+      canvas.height = h;
+      if (sameWidth) {
+        // Only the height changed (a phone's address bar sliding in or out):
+        // keep the stars where they are, drop any now off-screen, top up the rest.
+        const n = Math.floor(w * h * o.density);
+        stars = stars.filter(s => s.y < h).slice(0, n);
+        while (stars.length < n) stars.push(makeStar());
+      } else {
+        initStars();
+      }
       if (reduce) frame(false);
     }
 
